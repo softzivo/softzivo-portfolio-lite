@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fontsource-variable/familjen-grotesk";
+
+/* Every color comes from here: first the light value, then the dark one. */
+@theme {
+  --font-sans: "Familjen Grotesk Variable", system-ui, sans-serif;
+  --color-canvas: light-dark(#ffffff, #12172f);
+  --color-ink: light-dark(#1b2350, #eef0fb);
+  --color-muted: light-dark(#565d82, #a9b0d3);
+  --color-line: light-dark(#1b2350, #f7c62f);
+  /* The header keeps its colors in both themes. */
+  --color-sun: #f7c62f;
+  --color-on-sun: #1b2350;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+}
