@@ -2,6 +2,10 @@
 
 A portfolio for developers, built with Next.js 16 and Tailwind CSS 4. One line runs from the harbour at the top down through your work, your jobs and your posts to your email address.
 
+**[Live demo](https://demo.softzivo.com/portfolio-lite/)** · [Product page](https://softzivo.com/products/portfolio-lite)
+
+[![The top of the home page, with a ferry in a harbour](.github/screenshot.png)](https://demo.softzivo.com/portfolio-lite/)
+
 | Page | What it shows |
 | --- | --- |
 | `/` | Illustrated opening, three projects, about, experience, services, latest posts, contact |
@@ -47,6 +51,10 @@ npm run build
 ```
 
 Upload the `out` folder to your host. The site expects to be at the root of a domain. For a folder such as `example.com/portfolio`, set `basePath` in `next.config.ts` and add the same folder to the `image` paths in `src/content.ts` and to the `/feed.xml` link in `src/components/Footer.tsx`.
+
+## Other versions
+
+The same design is available for [Vue](https://github.com/softzivo/softzivo-portfolio-lite-vue), [Angular](https://github.com/softzivo/softzivo-portfolio-lite-angular) and [Bootstrap](https://github.com/softzivo/softzivo-portfolio-lite-bootstrap).
 
 ## License
 
