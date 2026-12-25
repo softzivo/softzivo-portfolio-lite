@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "@fontsource-variable/familjen-grotesk";
 
+/* `dark:` follows the button in the header first and the device second. */
+@custom-variant dark {
+  &:is([data-theme="dark"] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme="light"] *) {
+      @slot;
+    }
+  }
+}
+
 /* Every color comes from here: first the light value, then the dark one. */
 @theme {
   --font-sans: "Familjen Grotesk Variable", system-ui, sans-serif;
@@ -8,14 +21,28 @@
   --color-ink: light-dark(#1b2350, #eef0fb);
   --color-muted: light-dark(#565d82, #a9b0d3);
   --color-line: light-dark(#1b2350, #f7c62f);
-  /* The header keeps its colors in both themes. */
+  --color-panel: light-dark(#eef0fa, #1d2446);
+  /* These keep their colors in both themes. */
   --color-sun: #f7c62f;
   --color-on-sun: #1b2350;
+  --color-sea: #1b2350;
+  --color-on-sea: #ffffff;
+  --color-buoy: #e8604c;
 }
 
 @layer base {
   html {
     color-scheme: light dark;
+    scroll-behavior: smooth;
+  }
+
+  /* The visitor's own choice, set by the button in the header. */
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   body {
@@ -33,5 +60,142 @@
   :focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 4px;
+  }
+}
+
+/* The ferry crosses slowly and the gulls drift. */
+@keyframes sail {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(90px);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0) rotate(-0.4deg);
+  }
+  to {
+    transform: translateY(5px) rotate(0.5deg);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(60px, -14px);
+  }
+}
+
+.sail {
+  animation: sail 40s ease-in-out infinite alternate;
+}
+
+.bob {
+  animation: bob 4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.drift {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sail,
+  .bob,
+  .drift {
+    animation: none;
+  }
+}
+
+/* Text that comes from a Markdown file. */
+.prose {
+  font-size: 1.25rem;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose h2 {
+  margin-top: 2em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.prose h2 + * {
+  margin-top: 0.6em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose a {
+  text-decoration: underline;
+}
+
+.prose blockquote {
+  border-radius: 1rem;
+  background: var(--color-sun);
+  color: var(--color-on-sun);
+  padding: 1.25em 1.5em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.prose code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.prose pre {
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: var(--color-sea);
+  color: var(--color-on-sea);
+  padding: 1.25em 1.5em;
+  font-size: 1.05rem;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html {
+    color-scheme: light !important;
+  }
+
+  body {
+    font-size: 11pt;
   }
 }

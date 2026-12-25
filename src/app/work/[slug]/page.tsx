@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </div>
       </Header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+      <main className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8">
         <Image
           src={project.image}
           alt={project.imageAlt}
